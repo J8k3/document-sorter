@@ -13,7 +13,7 @@ namespace dcsrt_viewer
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new dcsrtvwr());
+            Application.Run(new DcsrtViewer());
         }
     }
 }
