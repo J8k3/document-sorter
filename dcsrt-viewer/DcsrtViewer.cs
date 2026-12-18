@@ -13,13 +13,13 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace dcsrt_viewer
 {
-    public partial class dcsrtvwr : Form
+    public partial class DcsrtViewer : Form
     {
         private TextBoxTarget logTarget;
         private bool ruleModified = false;
         private string currentRuleJson = string.Empty;
 
-        public dcsrtvwr()
+        public DcsrtViewer()
         {
             InitializeComponent();
             this.SetupLogging();
@@ -103,7 +103,7 @@ namespace dcsrt_viewer
         {
             try
             {
-                dcsrtvwr.Logger.Log(LogLevel.Trace, $"Analyzing Match.");
+                DcsrtViewer.Logger.Log(LogLevel.Trace, $"Analyzing Match.");
 
                 bool matched = AnalysisActivity.MatchDocument(this.SourceContent, this.Codex.Words, this.SelectedMatchingStrategy, this.FuzzyTolerance, this.MatchingPercentage);
                 this.resultTextBox.Text = matched.ToString();
@@ -178,7 +178,7 @@ namespace dcsrt_viewer
                 }
                 catch (JsonException ex)
                 {
-                    dcsrtvwr.Logger.Log(LogLevel.Error, ex, "Failed to deserialize codex from candidate rule text box.");
+                    DcsrtViewer.Logger.Log(LogLevel.Error, ex, "Failed to deserialize codex from candidate rule text box.");
                     throw;
                 }
                 return codex;
@@ -220,7 +220,7 @@ namespace dcsrt_viewer
 
             if (file.Exists)
             {
-                dcsrtvwr.Logger.Log(LogLevel.Trace, $"Loading document [{file.FullName}].");
+                DcsrtViewer.Logger.Log(LogLevel.Trace, $"Loading document [{file.FullName}].");
 
                 this.SourceContent = PdfUtil.LoadDocument(file.FullName, 1, true);
             }

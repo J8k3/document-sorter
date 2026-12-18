@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace dcsrt_viewer
 {
-    partial class dcsrtvwr
+    partial class DcsrtViewer
     {
         /// <summary>
         /// Required designer variable.
@@ -353,14 +353,14 @@ namespace dcsrt_viewer
             this.toolStripSeparator4.Name = "toolStripSeparator4";
             this.toolStripSeparator4.Size = new System.Drawing.Size(6, 23);
             // 
-            // dcsrtvwr
+            // DcsrtViewer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1364, 525);
             this.Controls.Add(this.rootSplitContainer);
             this.Margin = new System.Windows.Forms.Padding(2);
-            this.Name = "dcsrtvwr";
+            this.Name = "DcsrtViewer";
             this.Text = "dcsrt-viewer";
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel1.PerformLayout();
