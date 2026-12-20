@@ -30,7 +30,7 @@ dotnet build dcsrt.sln -c Release -m:1 -p:EnableWindowsTargeting=true
 dotnet test dcsrt.Tests/dcsrt.Tests.csproj -c Release --no-build
 ```
 
-Verified on macOS (2026-12-20): the solution builds with 0 warnings, and `dotnet dcsrt.dll --help` lists the `analysis` and `training` verbs. 48 of 50 tests pass on macOS: `FileAnalysisResponse_DestinationFilePath_BuildsCorrectPath` and `ExtractTextFromPDFTest` use Windows path separators and fail on any non-Windows machine (workspace item 24n). All 50 pass on Windows.
+Verified on macOS (2026-12-20): the solution builds with 0 warnings, and `dotnet dcsrt.dll --help` lists the `analysis` and `training` verbs. All 50 tests pass on macOS and on the Windows CI runner. Tests build file paths with `Path.Combine` and never hardcode `\` or drive letters, so they run on any OS.
 
 CI (`.github/workflows/dotnet-desktop.yml`, windows-latest, .NET 10.0.x, Debug and Release) restores, builds `dcsrt.sln` and runs the tests on pushes and pull requests to `main`. That is the authoritative test run.
 
