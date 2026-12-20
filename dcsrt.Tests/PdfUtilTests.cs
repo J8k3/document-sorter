@@ -10,7 +10,7 @@ namespace dcsrt.Tests
         [TestCase()]
         public void ExtractTextFromPDFTest()
         {
-            string path = Path.Combine(TestContext.CurrentContext.TestDirectory, "Resources\\typographic_terms.pdf");
+            string path = Path.Combine(TestContext.CurrentContext.TestDirectory, "Resources", "typographic_terms.pdf");
             FileInfo file = new FileInfo(path);
             string input = PdfUtil.ExtractTextFromPDF(file);
             string result = input.ToString().Substring(0, 50);
