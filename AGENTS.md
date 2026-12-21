@@ -16,7 +16,7 @@ Read the workspace root `AGENTS.md` first, including its C#/.NET section. This f
 
 - Text extraction uses iText 9 (`itext`, `itext.bouncy-castle-adapter`); fuzzy matching uses FuzzySharp, spelling correction SymSpell (`frequency_dictionary_en_82_765.txt`), stemming Annytab.Stemmer, logging NLog, timing MiniProfiler.
 - `dcsrt/Properties/itextkey.xml` is git-ignored and copied to the output if present. It is a license key file: never commit it.
-- `dcsrt/exiftool.exe` (Windows binary) is tracked and copied to the output; `example_exiftool.cmd` shows how it was used to tag scans.
+- `dcsrt/example_exiftool.cmd` shows how ExifTool was used to tag scans. ExifTool is not part of the build or the repo; install it separately to run that example.
 - `Directory.Build.props` sets the version, company and copyright for all projects.
 - The `packages.config` files in `dcsrt-viewer` and `dcsrt.Tests` are leftovers from the old net48 projects; the SDK projects use `PackageReference` and ignore them.
 - Paths in the README and examples are Windows paths; the tool itself is cross-platform apart from the viewer.
