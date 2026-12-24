@@ -14,11 +14,10 @@ Read the workspace root `AGENTS.md` first, including its C#/.NET section. This f
 | `dcsrt-viewer` | Windows Forms viewer, references `dcsrt` | `net10.0-windows` |
 | `dcsrt.Tests` | NUnit tests, with `Resources/typographic_terms.pdf` | `net10.0` |
 
-- Text extraction uses iText 9 (`itext`, `itext.bouncy-castle-adapter`); fuzzy matching uses FuzzySharp, spelling correction SymSpell (`frequency_dictionary_en_82_765.txt`), stemming Annytab.Stemmer, logging NLog, timing MiniProfiler.
+- Text extraction uses iText 9 (`itext`, `itext.bouncy-castle-adapter`), which is AGPL-3.0. The repo's own code is Apache-2.0, and the README's License section says builds that include iText fall under the AGPL. Keep iText; replacing the PDF library was considered and declined (owner's decision, 2026-12-24). Keep that README section accurate if dependencies change. Fuzzy matching uses FuzzySharp, spelling correction SymSpell (`frequency_dictionary_en_82_765.txt`), stemming Annytab.Stemmer, logging NLog, timing MiniProfiler.
 - `dcsrt/Properties/itextkey.xml` is git-ignored and copied to the output if present. It is a license key file: never commit it.
 - `dcsrt/example_exiftool.cmd` shows how ExifTool was used to tag scans. ExifTool is not part of the build or the repo; install it separately to run that example.
 - `Directory.Build.props` sets the version, company and copyright for all projects.
-- The `packages.config` files in `dcsrt-viewer` and `dcsrt.Tests` are leftovers from the old net48 projects; the SDK projects use `PackageReference` and ignore them.
 - Paths in the README and examples are Windows paths; the tool itself is cross-platform apart from the viewer.
 
 ## Building and testing

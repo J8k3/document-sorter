@@ -295,3 +295,11 @@ dcsrt.exe analysis -s "C:\DailyScans" -x -i -n
 ## License
 
 Copyright © 2019-2026 Jacob Marks
+
+This repository's own source code is licensed under the Apache License 2.0 (see [LICENSE](LICENSE)).
+
+The program depends on [iText](https://itextpdf.com/products/itext-core) (`itext` and `itext.bouncy-castle-adapter` on NuGet) for PDF text extraction. iText is licensed under the [GNU Affero General Public License v3](https://www.gnu.org/licenses/agpl-3.0.html) (AGPL-3.0) unless you hold a commercial license from iText. As a result:
+
+- Using the tool yourself places no obligations on you.
+- If you distribute a build of `dcsrt` or `dcsrt-viewer`, or let others use it over a network, the combined program is subject to the AGPL-3.0: you must make its complete source available under the AGPL-3.0, unless you have an iText commercial license.
+- You can reuse this repository's own code under Apache-2.0 on its own, but not together with iText in closed-source software without an iText commercial license.
